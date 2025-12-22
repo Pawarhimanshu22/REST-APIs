@@ -2,15 +2,17 @@ package com.tenacious.RestAPIDemo01.service.implementation;
 
 import com.tenacious.RestAPIDemo01.dto.Users;
 import com.tenacious.RestAPIDemo01.service.UserService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class UserServiceImplementation implements UserService {
+public class UserServiceImplementation implements UserService  {
 
     // Male users (previous ones)
+
     Users himanshu = new Users("Himanshu", "himanshu@gmail.com", "Indore", 21, "Male", "B.Tech", "Software Engineer", "Coding, Reading, Travelling");
 
     Users rahul = new Users("Rahul", "rahul@gmail.com", "Bhopal", 20, "Male", "B.Tech", "Software Engineer", "Coding, Gaming");
@@ -54,6 +56,9 @@ public class UserServiceImplementation implements UserService {
 
     public List<Users> userList = new ArrayList<>();
 
+    @Value("${user.gender}")
+    String usersGender;
+
     @Override
     public List<Users> getAllUsersData() {
         // Add users to the list
@@ -80,5 +85,20 @@ public class UserServiceImplementation implements UserService {
         userList.add(divya);
 
         return userList;
+    }
+
+    @Override
+    public List<Users> filterUsersByGender(List<Users> usersList)
+    {
+        List<Users> femaleUsers = new ArrayList<>();
+
+        for (Users obj : usersList)
+        {
+            if (!usersGender.equalsIgnoreCase(obj.getGender()))
+            {
+                femaleUsers.add(obj);
+            }
+        }
+        return femaleUsers;
     }
 }

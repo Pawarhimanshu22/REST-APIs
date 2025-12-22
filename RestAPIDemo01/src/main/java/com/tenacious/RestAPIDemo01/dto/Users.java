@@ -11,7 +11,8 @@ public class Users {
     private String interests;
 
 
-    public Users(String name, String email, String city, int age, String gender, String education, String jobTitle, String interests) {
+    public Users(String name, String email, String city, int age, String gender, String education, String jobTitle, String interests)
+    {
         this.name = name;
         this.email = email;
         this.city = city;

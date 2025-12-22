@@ -3,9 +3,8 @@ package com.tenacious.RestAPIDemo01.controller;
 import com.tenacious.RestAPIDemo01.dto.Users;
 import com.tenacious.RestAPIDemo01.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,9 +18,20 @@ public class TinderController {
 
 
     @GetMapping("/getUsers")
-    public List<Users> getAllUsers()
+    public ResponseEntity<List<Users>> getAllUsersData()
     {
         List<Users> allUsersData = userService.getAllUsersData();
-        return allUsersData;
+        List<Users> filteredData = userService.filterUsersByGender(allUsersData);
+
+        return ResponseEntity.ok(filteredData);
     }
+
+
+    @PostMapping("/createUser")
+    public String createUser(@RequestBody Users user)
+    {
+        return "User " + user.getName() + " created successfully!\n" +
+                "Details: " + user;
+    }
+
 }
